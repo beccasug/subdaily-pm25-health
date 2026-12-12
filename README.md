@@ -2,6 +2,8 @@
 
 Code for: Sugrue RA, Nguyen AV, White SR, Mendelson J, Balmes J, De La Rosa R, Chow FK, Thakur N. *Sub-daily fine particulate matter exposure improves characterization of respiratory health risk.* Journal, year. DOI: to be added.
 
+Archived release: https://doi.org/10.5281/zenodo.25112555
+
 ## Contents
 
 | Folder | Description | Manuscript |

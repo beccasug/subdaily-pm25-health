@@ -5,6 +5,7 @@ version: 1.0.0
 date-released: 2026-12-11
 license: MIT
 repository-code: "https://github.com/beccasug/subdaily-pm25-health"
+doi: 10.5281/zenodo.25112555
 authors:
   - family-names: Sugrue
     given-names: Rebecca A.
