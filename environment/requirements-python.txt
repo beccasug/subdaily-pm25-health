@@ -1,0 +1,12 @@
+# Python packages for code/01_exposure_processing, code/02_exposure_metrics,
+# code/04_dataset_comparison and tools/ (conda environment on the Savio cluster).
+numpy==1.26.4
+scipy==1.11.4
+pyproj==3.7.2
+pandas
+xarray
+netCDF4
+geopandas
+shapely
+pyyaml
+openpyxl

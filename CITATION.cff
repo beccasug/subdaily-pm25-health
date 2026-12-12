@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article and this software release."
+title: "Code for: Sub-daily fine particulate matter exposure improves characterization of respiratory health risk"
+version: 1.0.0
+date-released: 2026-12-01
+license: MIT
+repository-code: "https://github.com/USERNAME/subdaily-pm25-health"
+doi: 10.5281/zenodo.XXXXXXX
+authors:
+  - family-names: Sugrue
+    given-names: Rebecca A.
+    affiliation: "University of California, San Francisco"
+    email: rebecca.sugrue@ucsf.edu
+  - family-names: Nguyen
+    given-names: Andrew V.
+    affiliation: "University of California, San Francisco"
+  - family-names: White
+    given-names: Sienna R.
+    affiliation: "University of California, Berkeley"
+  - family-names: Mendelson
+    given-names: Josh
+    affiliation: "University of California, Berkeley"
+  - family-names: Balmes
+    given-names: John
+    affiliation: "University of California, San Francisco"
+  - family-names: De La Rosa
+    given-names: Rosemarie
+    affiliation: "University of California, Berkeley"
+  - family-names: Chow
+    given-names: Fotini K.
+    affiliation: "University of California, Berkeley"
+  - family-names: Thakur
+    given-names: Neeta
+    affiliation: "University of California, San Francisco"
+preferred-citation:
+  type: article
+  title: "Sub-daily fine particulate matter exposure improves characterization of respiratory health risk"
+  authors:
+    - family-names: Sugrue
+      given-names: Rebecca A.
+    - family-names: Nguyen
+      given-names: Andrew V.
+    - family-names: White
+      given-names: Sienna R.
+    - family-names: Mendelson
+      given-names: Josh
+    - family-names: Balmes
+      given-names: John
+    - family-names: De La Rosa
+      given-names: Rosemarie
+    - family-names: Chow
+      given-names: Fotini K.
+    - family-names: Thakur
+      given-names: Neeta
+  journal: "JOURNAL NAME"
+  year: 2026

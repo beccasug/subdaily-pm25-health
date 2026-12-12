@@ -1,0 +1,40 @@
+# Copy this file to config/paths.yml and edit for your machine.
+# config/paths.yml is git-ignored so local and secure-server paths are never published.
+#
+# Python:  import yaml; paths = yaml.safe_load(open("config/paths.yml"))
+# R:       paths <- yaml::read_yaml("config/paths.yml")
+
+# ---- Exposure inputs ---------------------------------------------------------
+gridded_pm25_dir:      "/path/to/white_et_al_hourly_pm25/"        # one sub-folder per year of wrf_inout* NetCDF files
+hrrr_grid_csv:         "/path/to/HRRRgrid.csv"                     # grid-cell centres (model_utmx, model_utmy)
+hud_centroids_csv:     "/path/to/CA_zip_centroids.csv"             # HUD population-weighted centroids, California
+esri_zip_polygons:     "/path/to/ZIP_ESRI/zip_poly.shp"            # Esri USA ZIP Code Areas (ZIP_CODE, STATE)
+zip_shapefile:         "/path/to/USA_ZIP_Code_Areas/"              # ZIP code polygons for maps (field ZIP_CODE)
+grid_example_file:     "/path/to/grid_2018110806.csv"              # one grid snapshot (Figure 1 only)
+
+# ---- Exposure outputs (written by code/01_* and code/02_*, read by the R scripts)
+zip_centroids_file:       "data/processed/CA_merged_zip_centroids.csv"
+geometric_only_zips_file: "data/processed/CA_geometric_only_zips.csv"
+zip_grid_map_file:        "data/processed/zip_to_grid_map.csv"
+zip_hourly_dir:           "data/processed/zip_hourly/"    # zipcode_pm_averages_<year>.csv
+zip_daily_dir:            "data/processed/zip_daily/"     # zipcode_daily_metrics_<year>[_var].csv
+
+# ---- Comparison datasets -----------------------------------------------------
+aguilera_csv:          "/path/to/aguilera_2023_daily_zip.csv"     # ZIP code-day total PM2.5
+aguilera_columns:      {zip: "zip", date: "date", pm: "pm25"}
+childs_csv:            "/path/to/childs_2022_daily_zip.csv"       # ZIP code-day smoke PM2.5
+childs_columns:        {zip: "zip", date: "date", pm: "smokePM"}
+
+# ---- Health analysis covariates (public data) ---------------------------------
+zip_popweighted_centroids_geojson: "/path/to/ZIP_Code_Population_Weighted_Centroids.geojson"
+esri_zip_geojson:      "/path/to/USA_ZIP_Code_Areas_anaylsis.geojson"
+gridmet_dir:           "/path/to/gridmet/"                         # contains sph/sph_<year>.nc
+temperature_rdata:     "/path/to/gridmet_temperature_CAzip_99to22.RData"   # object temp_99to22
+air_basin_shapefile:   "/path/to/ca_air_basins/CaAirBasin.shp"
+
+# ---- Health analysis (secure environment only) ------------------------------
+hcai_dir:              "/path/to/secure/hcai/"         # HCAI ED (ns_ED2*) and PDD (ns_PDD2*) extracts
+health_interim_dir:    "/path/to/secure/interim/"      # visit counts and analytical dataset
+
+processed_dir:         "data/processed/"
+output_dir:            "outputs/"
