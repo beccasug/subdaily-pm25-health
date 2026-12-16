@@ -8,21 +8,8 @@ pacman::p_load(
   magrittr,  #mapping functions, extended pipe
   sf,        #spatial structure
   lme4,      #mixed models
-  gnm        #generalized non linear models
+  fixest     #estimator w/ robust SEs
 )
-
-# function to extract quasi-AIC
-calc_qaic <- function(model, chat) {
-  # Extract log likelihood and degrees of freedom
-  ll <- as.numeric(logLik(model))
-  
-  # K = number of parameters (plus 1 to account for estimating chat)
-  k <- attr(logLik(model), "df") + 1 
-  
-  # Formula
-  qaic_val <- (-2 * ll / chat) + (2 * k)
-  return(qaic_val)
-}
 
 # pivot untransformed vars longer
 data %<>% 
@@ -62,32 +49,34 @@ mod_func <- function(exp, out, scalar, name,
     mutate(exposure = exposure/scalar)
   
   # for sensitivity test: adjusted for daily average PM
-  # model_formula <- str_c(out, " ~ exposure + tmmx_C + PM_daily_avg + holiday + sph")
+  # model_formula <- str_c(out, " ~ exposure + tmmx_C + PM_daily_avg + holiday + sph | stratum")
   
   # for sensitivity test: interaction with daily SD
-  # model_formula <- str_c(out, " ~ ", "exposure*PM_daily_sd + tmmx_C + holiday + sph")
+  # model_formula <- str_c(out, " ~ ", "exposure*PM_daily_sd + tmmx_C + holiday + sph | stratum")
   
   # for main models
-  model_formula <- str_c(out, " ~ exposure + tmmx_C + holiday + sph")
+  model_formula <- str_c(out, " ~ exposure + tmmx_C + holiday + sph | stratum")
   
-  model <- gnm(as.formula(model_formula),
+  model <- feglm(as.formula(model_formula),
                data=dat, 
-               family=quasipoisson,
-               eliminate=factor(stratum))
+               family=poisson(link = "log"),
+               vcov = ~zipcode)
   
-  summary(model)$coef %>% 
-    data.frame() %>% 
+  summary(model)$coeftable %>% 
+    as.data.frame() %>% 
     rownames_to_column(var = "variable") %>% 
+    janitor::clean_names() %>% 
     mutate(
       # Air_Basin = air_basin,
       Exposure = exp,
       Outcome = out,
       Scale = scalar,
       Name = name,
-      IRR = exp(Estimate),
-      LCI = exp(Estimate - (1.96*`Std..Error`)),
-      UCI = exp(Estimate + (1.96*`Std..Error`)),
-      qAIC = calc_qaic(model))
+      IRR = exp(estimate),
+      LCI = exp(estimate - (1.96*std_error)),
+      UCI = exp(estimate + (1.96*std_error)),
+      aic = stats::AIC(model)
+      )
 }
 
 # gather arguments

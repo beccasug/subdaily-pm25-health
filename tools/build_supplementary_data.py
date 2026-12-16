@@ -61,18 +61,22 @@ SUPPLEMENTARY_DATA = {
         ("FigS8", "FigureS8_spearman.csv",
          "Supplementary Figure S8: Spearman correlations between the daily metrics across ZIP code-days"),
     ]),
-    5: ("Source data for Figure 6 and Supplementary Figure S6: incidence rate "
+    5: ("Source data for Figure 6 and Supplementary Figures S6 and S9: incidence rate "
         "ratios by exposure metric", [
         ("Fig6", "Figure6_IRR.csv",
          "Figure 6: incidence rate ratios (IRR) with lower (LCI) and upper (UCI) 95% confidence "
          "limits, per 10 ug/m3 and per 98th-percentile increment"),
         ("FigS6", "FigureS6_IRRbasin.csv",
          "Supplementary Figure S6: IRRs with 95% confidence limits by California air basin"),
+        ("FigS9", "FigureS9_adjusted.csv",
+         "Supplementary Figure S9: IRRs with 95% confidence limits for the sub-daily maxima, "
+         "adjusted for the daily mean"),
     ]),
     6: ("Source data for Figure 7 and Supplementary Figure S7: incidence rate "
         "ratios by cumulative hours in each AQI category", [
         ("Fig7", "Figure7_AQI.csv",
-         "Figure 7: IRRs with 95% confidence limits by number of hours (Hr_Scale) in each AQI category"),
+         "Figure 7: IRRs with 95% confidence limits by number of hours (Hr_Scale) in each AQI category "
+         "(aqi_exp = Subdaily AQI), and for days in each daily AQI category (aqi_exp = Daily AQI)"),
         ("FigS7", "FigureS7_AQIbasin.csv",
          "Supplementary Figure S7: IRRs with 95% confidence limits by cumulative hours, by California air basin"),
     ]),

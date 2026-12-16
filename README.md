@@ -23,7 +23,7 @@ Notes on the health analysis:
 
 - Sensitivity analyses (within-day SD interaction; sub-daily maxima adjusted for the daily mean) and air basin-stratified models use the alternative lines written as comments in `code/06_health_models`.
 - Estimates per 98th percentile use the same method as those per 10 µg/m³, with each metric scaled by its 98th percentile instead (scaling code not included).
-- The qAIC comparison (Table S4) was computed separately.
+- Model AIC (Table S4) is reported by `04b-models_untransformed.R`.
 - The PM2.5 input to the health analysis is the ZIP code-day metrics from `code/02_exposure_metrics`, combined into one file (`pm_daily_metrics-2018_2023.rds`).
 
 ## Data

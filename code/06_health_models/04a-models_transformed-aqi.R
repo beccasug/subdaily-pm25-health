@@ -8,7 +8,7 @@ pacman::p_load(
   magrittr,  #mapping functions, extended pipe
   sf,        #spatial structure
   lme4,      #mixed models
-  gnm        #generalized non linear models
+  fixest     #estimator w/ robust SEs
 )
 
 ### Modeling function -------------------------------------------------------
@@ -24,25 +24,30 @@ mod_func <- function(exp, out, hour_scalar,
     # filter(AQI_category == daily_cat)
     # filter(Air_Basin == air_basin)
   
-  model_formula <- str_c(out, " ~ ", exp, "+ tmmx_C + holiday + sph")
+  model_formula <- str_c(out, " ~ ", exp, "+ tmmx_C + holiday + sph | stratum")
+
   
-  model <- gnm(as.formula(model_formula),
-               data=dat, 
-               family=quasipoisson,
-               eliminate=factor(stratum))
+  model <- feglm(as.formula(model_formula),
+                 data=dat, 
+                 family=poisson(link = "log"),
+                 vcov = ~zipcode)
   
-  summary(model)$coef %>% 
-    data.frame() %>% 
+  
+  summary(model)$coeftable %>% 
+    as.data.frame() %>% 
     rownames_to_column(var = "variable") %>% 
+    janitor::clean_names() %>% 
     mutate(
       # Air_Basin = air_basin,
       # Daily_AQI_Cat = daily_cat,
+      Hr_Scale = hour_scalar,
       Exposure = exp,
       Outcome = out,
-      Hr_Scale = hour_scalar,
-      IRR = exp(Estimate),
-      LCI = exp(Estimate - (1.96*`Std..Error`)),
-      UCI = exp(Estimate + (1.96*`Std..Error`)))
+      IRR = exp(estimate),
+      LCI = exp(estimate - (1.96*std_error)),
+      UCI = exp(estimate + (1.96*std_error))    
+      )
+  
 }
 
 # gather arguments
